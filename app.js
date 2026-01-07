@@ -41,7 +41,7 @@
   const defaultValues = {
     task: '',
     hours: 0,
-    minutes: 31,
+    minutes: 5,
     seconds: 0,
   };
 

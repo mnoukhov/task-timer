@@ -133,7 +133,8 @@ body {
 .time-colon {
   font-size: clamp(45px, 12vw, 69px);
   color: var(--ink-soft);
-  padding-bottom: 8px;
+  padding-bottom: 0;
+  transform: translateY(-40px);
 }
 
 .unit-label {
@@ -161,7 +162,7 @@ body {
   font-family: var(--serif);
   font-size: 27px;
   letter-spacing: 0.08em;
-  color: var(--ink);
+  color: var(--ink-soft);
 }
 
 .start-button:active,
