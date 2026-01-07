@@ -1,0 +1,28 @@
+{
+  "name": "Task Timer",
+  "short_name": "Timer",
+  "description": "Minimal iPod-style task timer.",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#f2f3f6",
+  "theme_color": "#f1f2f4",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

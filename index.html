@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f1f2f4" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Task Timer" />
+    <meta name="format-detection" content="telephone=no" />
+    <title>Task Timer</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="icons/icon-180.png" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <section class="screen screen-setup" data-screen="setup">
+        <div class="screen-inner">
+          <div class="setup-content">
+            <div class="prompt-block">
+              <label class="prompt" for="task-name">What would you like to do?</label>
+              <input
+                id="task-name"
+                class="task-input"
+                type="text"
+                autocomplete="off"
+                placeholder="Write"
+                maxlength="40"
+              />
+            </div>
+
+            <div class="prompt-block">
+              <div class="prompt">And for how long?</div>
+              <div class="time-picker" aria-label="Duration">
+                <div class="time-segment">
+                  <input
+                    id="hours"
+                    class="time-input"
+                    type="number"
+                    inputmode="numeric"
+                    min="0"
+                    max="99"
+                    value="0"
+                    aria-label="Hours"
+                  />
+                  <div class="unit-label">hours</div>
+                </div>
+                <div class="time-colon">:</div>
+                <div class="time-segment">
+                  <input
+                    id="minutes"
+                    class="time-input"
+                    type="number"
+                    inputmode="numeric"
+                    min="0"
+                    max="59"
+                    value="31"
+                    aria-label="Minutes"
+                  />
+                  <div class="unit-label">minutes</div>
+                </div>
+                <div class="time-colon">:</div>
+                <div class="time-segment">
+                  <input
+                    id="seconds"
+                    class="time-input"
+                    type="number"
+                    inputmode="numeric"
+                    min="0"
+                    max="59"
+                    value="0"
+                    aria-label="Seconds"
+                  />
+                  <div class="unit-label">seconds</div>
+                </div>
+              </div>
+              <div class="setup-message" role="status" aria-live="polite"></div>
+            </div>
+
+            <button class="start-button" type="button" data-action="start">Start</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen screen-timer" data-screen="timer" hidden>
+        <div class="screen-inner">
+          <div class="timer-content" data-mode="remaining">
+            <div class="timer-hero">
+              <div class="time-stack">
+                <div class="time-display time-remaining" data-time="remaining" aria-live="polite">
+                  <span class="time-major" data-remaining-minutes>0</span>
+                  <span class="time-minor" data-remaining-seconds>00</span>
+                </div>
+                <div class="time-display time-elapsed" data-time="elapsed" aria-live="polite">
+                  <span class="time-elapsed-major" data-elapsed-minutes>00</span>
+                  <span class="time-elapsed-minor" data-elapsed-seconds>00</span>
+                </div>
+              </div>
+
+              <div class="semi-wrap" aria-hidden="true">
+                <svg class="semi-svg" viewBox="120 0 120 200" role="img" aria-label="Time progress">
+                  <line class="diameter-line" x1="120" y1="20" x2="120" y2="180" />
+                  <path
+                    id="base-arc"
+                    class="base-arc"
+                    d="M 120 20 A 80 80 0 0 1 120 180"
+                  />
+                  <path
+                    id="progress-slice"
+                    class="progress-slice"
+                    d=""
+                  />
+                </svg>
+              </div>
+            </div>
+
+            <div class="duration-short" data-duration-short>31m</div>
+            <div class="task-title" data-task-name>Write</div>
+            <button class="timer-cancel" type="button" data-action="cancel-timer">Cancel</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <script src="timer-core.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
